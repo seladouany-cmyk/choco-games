@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1b110c">
+  <title>CHOCO GAMES test hub</title>
+  <meta name="claude:search" content="A game hub page for a small indie web game studio. A grid of game cards with cover art, a one-line pitch, device notes and a Play button, plus a second grid of rough prototype games. Each card has a star rating and a comment button that opens a small rating sheet. Dark chocolate colours, made for family testers on phones.">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#1b110c;color:#f6e9dc}
+    header{padding:28px 18px 10px;text-align:center}
+    h1{margin:0;font-size:30px;letter-spacing:2px;color:#ffcf8a}
+    header p{margin:6px 0 0;color:#cdb6a2}
+    main{max-width:1100px;margin:0 auto;padding:0 14px 40px}
+    h2{font-size:20px;margin:28px 4px 4px;color:#ffcf8a}
+    .sub{margin:0 4px 12px;color:#b89f8a;font-size:14px}
+    .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+    .grid.labs{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+    .card{background:#2b1c14;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #3d2a1e}
+    .card.pick{border-color:#e3a54d}
+    .pic{display:block;background:#120a06;aspect-ratio:16/9}
+    .lab .pic{aspect-ratio:3/4}
+    .pic img{display:block;width:100%;height:100%;object-fit:cover}
+    .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+    h3{margin:0;font-size:17px}
+    h3 small{color:#a08670;font-weight:400;font-size:13px}
+    .tag{display:inline-block;font-size:11px;background:#e3a54d;color:#2b1c14;padding:1px 6px;border-radius:8px;vertical-align:2px;margin-left:4px}
+    .tag.new{background:#9fd27c}
+    .body p{margin:0;font-size:14px;color:#e4d3c4}
+    .meta{display:flex;flex-wrap:wrap;gap:6px}
+    .meta span{font-size:12px;padding:2px 8px;border-radius:10px;background:#3d2a1e;color:#e9d6c4}
+    .meta .st{background:#24331f;color:#cfe9bd}
+    .play{margin-top:auto;display:block;text-align:center;background:#e3a54d;color:#2b1c14;font-weight:700;text-decoration:none;padding:10px;border-radius:10px}
+    .play:active{transform:scale(.98)}
+    .help{background:#2b1c14;border-radius:14px;padding:12px 16px;margin:18px 0 0;border:1px dashed #5a3f2c}
+    .help ol{margin:6px 0 0;padding-left:20px;color:#e4d3c4;font-size:14px}
+    footer{text-align:center;color:#8c735f;font-size:12px;padding:0 0 28px}
+    a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #9fd27c;outline-offset:2px}
+    .rate{display:flex;flex-wrap:wrap;gap:6px}
+    .rate button{flex:1 1 auto;min-height:42px;border-radius:10px;border:1px solid #5a3f2c;background:#3d2a1e;color:#f6e9dc;font-family:inherit;font-size:14px;padding:6px 8px;cursor:pointer}
+    .rate .stars{color:#a08670;letter-spacing:1px}
+    .rate .stars.mine{color:#ffcf8a}
+    .rate .stars small{color:#b89f8a;letter-spacing:0;font-size:12px}
+    .sheet{position:fixed;inset:0;background:rgba(10,5,2,.72);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+    .sheet[hidden]{display:none}
+    .box{background:#2b1c14;border:1px solid #5a3f2c;border-radius:16px 16px 0 0;width:100%;max-width:480px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+    @media (min-width:600px){.sheet{align-items:center}.box{border-radius:16px}}
+    .box h3{font-size:19px}
+    .box .sub{margin:2px 0 0}
+    .big{display:flex;gap:4px;margin:10px 0 4px}
+    .big button{flex:1;min-height:52px;font-size:32px;line-height:1;background:none;border:0;border-radius:10px;color:#5a3f2c;cursor:pointer;padding:0}
+    .big button.on{color:#ffcf8a}
+    .box label{display:block;font-size:14px;color:#cdb6a2;margin:10px 0 4px}
+    .box textarea,.box input{width:100%;font-family:inherit;font-size:16px;background:#1b110c;color:#f6e9dc;border:1px solid #5a3f2c;border-radius:10px;padding:10px}
+    .box textarea{min-height:90px;resize:vertical}
+    .msg{min-height:1.4em;margin:10px 0 0;font-size:14px}
+    .msg.bad{color:#ffb4a0}
+    .msg.ok{color:#cfe9bd}
+    .acts{display:flex;gap:8px;margin-top:12px}
+    .acts button{flex:1;min-height:46px;border-radius:10px;border:0;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+    .acts .send{background:#e3a54d;color:#2b1c14}
+    .acts .send:disabled{opacity:.6}
+    .acts .close{background:#3d2a1e;color:#f6e9dc}
+    @media (prefers-reduced-motion:reduce){.play:active{transform:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CHOCO GAMES</h1>
+    <p>Test hub for the family. Play anything, then tell Saad what you think.</p>
+  </header>
+  <main>
+    <section class="help">
+      <strong>After you play, give it stars on its card, and tell Saad three things in a comment:</strong>
+      <ol>
+        <li>How long you played before you wanted to stop, and why.</li>
+        <li>The moment that felt best, and the one that felt annoying.</li>
+        <li>Would you open it again tomorrow?</li>
+      </ol>
+    </section>
+    <h2>Games</h2>
+    <p class="sub">The finished ones. Your browser's back button returns here.</p>
+    <div class="grid" id="released"></div>
+    <h2>Lab prototypes</h2>
+    <p class="sub">New ideas, rough on purpose. All play on a phone held upright.</p>
+    <div class="grid labs" id="lab"></div>
+  </main>
+  <footer id="foot">Progress saves in this browser.</footer>
+  <div class="sheet" id="sheet" hidden>
+    <div class="box" role="dialog" aria-modal="true" aria-labelledby="rt">
+      <h3 id="rt">Rate</h3>
+      <p class="sub" id="rv"></p>
+      <div class="big" id="big" role="radiogroup" aria-label="Stars, 1 to 5"></div>
+      <label for="rc">Comment (optional)</label>
+      <textarea id="rc" maxlength="1000" placeholder="What felt good? What was annoying?"></textarea>
+      <label for="rn">Your name (optional)</label>
+      <input id="rn" maxlength="60" autocomplete="nickname">
+      <p class="msg" id="rm" role="status" aria-live="polite"></p>
+      <div class="acts"><button type="button" class="close" id="rx">Close</button><button type="button" class="send" id="rs">Send to Saad</button></div>
+      <p class="sub">Only Saad sees ratings. Your stars also stay on this phone.</p>
+    </div>
+  </div>
+  <script src="rating-config.js"></script>
+  <script>
+  (function () {
+    var FALLBACK = {"released": [{"slug": "slash-chain", "title": "Slash Chain", "version": "0.7.0", "pitch": "Drag, let go, slash. Chain slimes in mid-air and beat the Slime King.", "device": "Phone upright", "status": "On itch. Next: CrazyGames", "added": "2026-12-22"}, {"slug": "fez-fling", "title": "Fez Fling", "version": "0.22.0", "pitch": "Hold to grab a ring, swing, let go on gold. Canal run and climb modes.", "device": "Phone upright", "status": "Polish pass done", "added": "2026-12-22"}, {"slug": "souk-tycoon", "title": "Souk Tycoon", "version": "0.1.29", "pitch": "From one tea glass to the whole souk: an idle tycoon from Meknes to Merzouga.", "device": "Phone upright or computer", "status": "Ready for itch", "added": "2026-12-22"}, {"slug": "ctrl-x", "title": "CTRL+X: Cut the Code", "version": "0.10.1", "pitch": "Cut and paste blocks of code to build your way out. 57 levels.", "device": "Computer keyboard, or phone sideways", "status": "Ready for itch", "added": "2026-12-22"}, {"slug": "quackback", "title": "Quackback", "version": "0.1.0", "pitch": "Shoot down to fly up: a duck climbs a well on the kick of its gun.", "device": "Phone upright", "status": "Ready for itch", "added": "2026-12-22"}, {"slug": "pocket-golf", "title": "Pocket Golf", "version": "0.1.0", "pitch": "Mini-golf puzzles where every hole hides a hole in one. 64 holes.", "device": "Phone sideways or computer", "status": "Working name, needs a real one", "added": "2026-12-22"}], "lab": [{"slug": "pulse-pivot", "title": "Pulse Pivot", "version": "0.2.0", "pitch": "Tap on the beat to swing two glowing orbs. Tap early at a fork to take the gold road for a gem.", "pick": true, "added": "2026-12-24"}, {"slug": "inkwing", "title": "Inkwing", "version": "0.2.0", "pitch": "Drag to fly an ink crane through bullet storms. Fly clean to heat the ink for more points.", "pick": true, "added": "2026-12-24"}, {"slug": "snowball-rush", "title": "Snowball Rush", "version": "0.3.0", "pitch": "Hold to dive, let go to fly. Grow your snowball and outrun the avalanche.", "pick": true, "added": "2026-12-23"}, {"slug": "blob-jar", "title": "Blob Jar", "version": "0.2.0", "pitch": "Drop blobs, merge twins, tilt the jar. Tip too far and they spill.", "pick": true, "added": "2026-12-23"}, {"slug": "echo-hollow", "title": "Echo Hollow", "version": "0.1.0", "pitch": "Tap on the beat to flap and ping. Your echo lights the dark cave ahead.", "added": "2026-12-24T21:50"}, {"slug": "pop-orchard", "title": "Pop Orchard", "version": "0.1.0", "pitch": "Aim and drop a pebble through the pegs. Pink seeds bloom and chain.", "added": "2026-12-24T21:50"}, {"slug": "margin-monsters", "title": "Margin Monsters", "version": "0.2.0", "pitch": "Survive nine minutes of notebook doodles with pencils, rulers and ink.", "added": "2026-12-24"}, {"slug": "leadlight", "title": "Leadlight", "version": "0.2.0", "pitch": "Match-3 in stained glass. Swap gems, break cracked panes, 40 levels.", "added": "2026-12-24"}, {"slug": "pip-press", "title": "Pip Press", "version": "0.1.0", "pitch": "Roll dice, build hands, collect charms that multiply your score.", "added": "2026-12-24"}, {"slug": "trifold", "title": "Trifold", "version": "0.1.1", "pitch": "Tap paper tiles into the tray and match three before it fills.", "added": "2026-12-24"}, {"slug": "petal-peaks", "title": "Petal Peaks", "version": "0.1.0", "pitch": "Solitaire in a watercolour garden. Clear the peaks one card higher or lower.", "added": "2026-12-24"}, {"slug": "tangle-tails", "title": "Tangle Tails", "version": "0.1.0", "pitch": "Grow a yarn snake, dash in front of rivals and tangle them up.", "added": "2026-12-24"}, {"slug": "bonbon-brigade", "title": "Bonbon Brigade", "version": "0.1.0", "pitch": "Merge candies into towers and stop the bugs before they eat the cake.", "added": "2026-12-23"}, {"slug": "turf", "title": "Turf!", "version": "0.1.0", "pitch": "Mow loops to claim the garden. Cut rivals' trails, guard your own.", "added": "2026-12-23"}, {"slug": "clonk", "title": "Clonk!", "version": "0.1.0", "pitch": "Fling stones at goblin huts. Tap mid-air to slam straight down.", "added": "2026-12-23"}, {"slug": "duck-rush", "title": "Duck Rush", "version": "0.1.0", "pitch": "Lead a flock of ducklings through gates that add and multiply.", "added": "2026-12-23"}, {"slug": "deep-line", "title": "Deep Line", "version": "0.1.0", "pitch": "Drop the hook, dodge the fish, then catch them all on the way up.", "added": "2026-12-23"}, {"slug": "moon-guard", "title": "Moon Guard", "version": "0.1.0", "pitch": "You are a planet. Your moons are your weapon. Survive the swarm.", "added": "2026-12-23"}, {"slug": "twister-town", "title": "Twister Town", "version": "0.1.0", "pitch": "Steer a tornado, swallow the town, out-grow three rival twisters.", "added": "2026-12-22"}, {"slug": "bloom-blocks", "title": "Bloom Blocks", "version": "0.1.0", "pitch": "Block puzzle on a garden grid. One-colour lines bloom for triple points.", "added": "2026-12-22"}, {"slug": "bubble-grow", "title": "Bubble Grow", "version": "0.1.0", "pitch": "Blow a bubble, float it through the cactus. Bigger scores more.", "added": "2026-12-22"}, {"slug": "bounce-line", "title": "Bounce Line", "version": "0.1.0", "pitch": "Swipe springy lines to bounce falling fruit into the right crate.", "added": "2026-12-22"}, {"slug": "atay-pour", "title": "Atay Pour", "version": "0.1.0", "pitch": "Pour mint tea from high for foam. Stop between the gold lines.", "added": "2026-12-22"}, {"slug": "firefly-loop", "title": "Firefly Loop", "version": "0.1.0", "pitch": "Draw loops around fireflies to catch them. Don't loop the wasps.", "added": "2026-12-22"}], "built": "2026-12-25"};
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    var newest = '';
+    function isNew(g, today) {  // the newest batch, for a week
+      if (!g.added || g.added !== newest) return false;
+      var t = Date.parse(g.added);
+      return !isNaN(t) && today - t < 7 * 864e5;
+    }
+    // ---- ratings: stars and a comment per game, sent to Saad's Google Form (see rating-config.js)
+    var RATE_KEY = 'choco-rating:', DRAFT_KEY = 'choco-rating-draft:', NAME_KEY = 'choco-rating-name';
+    function load(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+    function save(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function formSetup() {
+      var c = window.CHOCO_RATING || {}, link = String(c.link || '').trim();
+      var m = /^https:\/\/docs\.google\.com\/forms\/(?:u\/\d+\/)?d\/e\/([\w-]+)\//.exec(link);
+      if (!m) return null;
+      var keys = ['game', 'stars', 'comment', 'name'], ids = {}, e = c.entries || {}, ok = true, found = [];
+      keys.forEach(function (k) { var v = String(e[k] || '').trim(); if (/^entry\.\d+$/.test(v)) ids[k] = v; else ok = false; });
+      if (!ok) {  // take the four answers of the pre-filled link, in question order
+        (link.split('?')[1] || '').split('#')[0].split('&').forEach(function (p) {
+          var k = ''; try { k = decodeURIComponent(p.split('=')[0]); } catch (x) {}
+          if (/^entry\.\d+$/.test(k) && found.indexOf(k) < 0) found.push(k);
+        });
+        if (found.length < 4) return null;
+        keys.forEach(function (k, i) { ids[k] = found[i]; });
+      }
+      return { action: 'https://docs.google.com/forms/d/e/' + m[1] + '/formResponse', ids: ids };
+    }
+    function starText(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆'; return s; }
+    function paintRow(sb, g) {
+      var r = load(RATE_KEY + g.slug), d = load(DRAFT_KEY + g.slug);
+      sb.className = 'stars'; sb.textContent = '';
+      if (r) {
+        var old = r.version && g.version && r.version !== g.version;
+        sb.classList.add('mine');
+        sb.appendChild(document.createTextNode(r.stars ? starText(r.stars) : 'Comment sent'));
+        if (old) sb.appendChild(el('small', null, ' v' + r.version));
+        sb.setAttribute('aria-label', (r.stars ? 'Your rating: ' + r.stars + ' of 5' : 'Your comment was sent') + (old ? ', for version ' + r.version : '') + '. Rate ' + g.title + ' again');
+      } else if (d && d.stars) {
+        sb.appendChild(document.createTextNode(starText(d.stars)));
+        sb.appendChild(el('small', null, ' not sent'));
+        sb.setAttribute('aria-label', d.stars + ' of 5 for ' + g.title + ', not sent yet. Open to send');
+      } else {
+        sb.textContent = starText(0) + ' Rate';
+        sb.setAttribute('aria-label', 'Rate ' + g.title + ', 1 to 5 stars');
+      }
+    }
+    var sheet = document.getElementById('sheet'), big = document.getElementById('big');
+    var rc = document.getElementById('rc'), rn = document.getElementById('rn'), rm = document.getElementById('rm');
+    var rs = document.getElementById('rs'), rx = document.getElementById('rx');
+    var cur = null;
+    function say(t, cls) { rm.textContent = t; rm.className = 'msg' + (cls ? ' ' + cls : ''); }
+    function keepDraft() {
+      if (!cur) return;
+      save(DRAFT_KEY + cur.g.slug, (cur.stars || rc.value.trim()) ? { stars: cur.stars, comment: rc.value, version: cur.g.version || '' } : null);
+    }
+    function setStars(n, quiet) {
+      cur.stars = n;
+      [].forEach.call(big.children, function (b, i) { b.classList.toggle('on', i < n); b.setAttribute('aria-checked', String(i + 1 === n)); });
+      if (!quiet) keepDraft();
+    }
+    for (var si = 1; si <= 5; si++) (function (n) {
+      var b = el('button', null, '★'); b.type = 'button';
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-label', n + (n > 1 ? ' stars' : ' star'));
+      b.onclick = function () { if (cur) { setStars(n); say(''); } };
+      big.appendChild(b);
+    })(si);
+    function openSheet(g, sb, toComment) {
+      var r = load(RATE_KEY + g.slug), d = load(DRAFT_KEY + g.slug), nm = load(NAME_KEY);
+      cur = { g: g, sb: sb, stars: 0, opener: document.activeElement };
+      document.getElementById('rt').textContent = 'Rate ' + g.title;
+      document.getElementById('rv').textContent = g.version ? 'Version ' + g.version : '';
+      rc.value = d && d.comment ? d.comment : '';
+      rn.value = typeof nm === 'string' ? nm : '';
+      setStars(d && d.stars ? d.stars : (r && r.stars && r.version === (g.version || '') ? r.stars : 0), true);
+      say(''); rs.disabled = false;
+      sheet.hidden = false; document.body.style.overflow = 'hidden';
+      (toComment ? rc : big.children[Math.max(0, cur.stars - 1)]).focus();
+    }
+    function closeSheet() {
+      if (!cur) return;
+      sheet.hidden = true; document.body.style.overflow = '';
+      paintRow(cur.sb, cur.g);
+      var o = cur.opener; cur = null;
+      if (o && o.focus) o.focus();
+    }
+    rx.onclick = closeSheet;
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+    document.addEventListener('keydown', function (e) {
+      if (!cur) return;
+      if (e.key === 'Escape') { closeSheet(); return; }
+      if (e.key !== 'Tab') return;
+      var f = sheet.querySelectorAll('button,textarea,input'), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    rc.addEventListener('input', keepDraft);
+    rn.addEventListener('input', function () { save(NAME_KEY, rn.value.trim() || null); });
+    rs.onclick = function () {
+      if (!cur) return;
+      var job = cur, g = job.g, stars = job.stars, comment = rc.value.trim(), name = rn.value.trim();
+      if (!stars && !comment) { say('Pick some stars or write a comment first.', 'bad'); return; }
+      keepDraft();
+      var f = formSetup();
+      if (!f) { say("Ratings aren't switched on yet, so nothing was sent. Your stars are saved on this phone.", 'bad'); return; }
+      var body = new URLSearchParams();
+      body.append(f.ids.game, g.title + (g.version ? ' v' + g.version : ''));
+      body.append(f.ids.stars, stars ? String(stars) : '');
+      body.append(f.ids.comment, comment);
+      body.append(f.ids.name, name);
+      rs.disabled = true; say('Sending...');
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+      fetch(f.action, { method: 'POST', mode: 'no-cors', body: body, signal: ctl ? ctl.signal : undefined }).then(function () {
+        // Google's answer can't be read from this page; reaching this point means the rating went out
+        clearTimeout(timer);
+        save(RATE_KEY + g.slug, { stars: stars, version: g.version || '', at: new Date().toISOString() });
+        save(DRAFT_KEY + g.slug, null);
+        paintRow(job.sb, g);
+        if (cur === job) { rc.value = ''; rs.disabled = false; say('Sent off to Saad. Thank you!', 'ok'); }
+      }, function (err) {
+        clearTimeout(timer);
+        if (cur !== job) return;
+        rs.disabled = false;
+        say(err && err.name === 'AbortError'
+          ? 'No answer after 20 seconds, so it may not have arrived. Try again in a moment.'
+          : /github\.io$/.test(location.hostname)
+            ? "Couldn't send it. Check your connection and try again. Your stars are saved on this phone."
+            : "This copy of the hub can't reach Google, so nothing was sent. Ratings send from the GitHub site.", 'bad');
+      });
+    };
+
+    function card(g, dir, lab, today) {
+      var base = dir + '/' + encodeURIComponent(g.slug) + '/';
+      var a = el('article', 'card' + (lab ? ' lab' : '') + (g.pick ? ' pick' : ''));
+      var pic = el('a', 'pic'); pic.href = base + 'index.html';
+      var img = el('img'); img.src = base + 'hub-cover.jpg';
+      img.alt = ''; img.loading = 'lazy'; img.width = lab ? 300 : 480; img.height = lab ? 400 : 270;
+      pic.appendChild(img); a.appendChild(pic);
+      var b = el('div', 'body');
+      var h = el('h3', null, g.title + ' ');
+      if (g.version) h.appendChild(el('small', null, 'v' + g.version));
+      if (g.pick) h.appendChild(el('b', 'tag', 'Saad likes'));
+      if (isNew(g, today)) h.appendChild(el('b', 'tag new', 'New'));
+      b.appendChild(h);
+      if (g.pitch) b.appendChild(el('p', null, g.pitch));
+      if (g.device || g.status) {
+        var m = el('p', 'meta');
+        if (g.device) m.appendChild(el('span', 'dev', g.device));
+        if (g.status) m.appendChild(el('span', 'st', g.status));
+        b.appendChild(m);
+      }
+      var row = el('div', 'rate');
+      var sb = el('button'); sb.type = 'button'; paintRow(sb, g);
+      var cb = el('button', 'cmt', 'Comment'); cb.type = 'button';
+      cb.setAttribute('aria-label', 'Comment on ' + g.title);
+      sb.onclick = function () { openSheet(g, sb, false); };
+      cb.onclick = function () { openSheet(g, sb, true); };
+      row.appendChild(sb); row.appendChild(cb); b.appendChild(row);
+      var p = el('a', 'play', 'Play'); p.href = base + 'index.html'; b.appendChild(p);
+      a.appendChild(b);
+      return a;
+    }
+    function draw(list) {
+      var today = Date.now();
+      newest = '';
+      (list.released || []).concat(list.lab || []).forEach(function (g) { if (g && g.added && g.added > newest) newest = g.added; });
+      [['released', 'games', false], ['lab', 'lab', true]].forEach(function (s) {
+        var box = document.getElementById(s[0]);
+        box.textContent = '';
+        (list[s[0]] || []).forEach(function (g) { if (g && g.slug) box.appendChild(card(g, s[1], s[2], today)); });
+      });
+      if (list.built) document.getElementById('foot').textContent = 'List updated ' + list.built + '. Progress saves in this browser.';
+    }
+    draw(FALLBACK);
+    fetch('games.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(draw)
+      .catch(function () {});
+  })();
+  </script>
+</body>
+</html>

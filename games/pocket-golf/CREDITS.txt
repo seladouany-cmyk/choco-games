@@ -1,0 +1,15 @@
+Pocket Golf - asset credits
+===========================
+
+Font: Fredoka (500, 700, latin subset), by Milena Brandao and Hafontia.
+  Source: @fontsource/fredoka 5.3.1 (npm), files fredoka-latin-500/700-normal.woff2
+  Licence: SIL Open Font License 1.1 (commercial use allowed, bundling allowed)
+
+Engine: Phaser 4.3.0 (MIT licence), https://phaser.io
+
+Sounds: all made in code at run time with the browser's WebAudio (src/audio/), written for this game.
+  No sound files, no samples, nothing from a sound library, so no licence applies.
+
+Music: made in code at run time with WebAudio (src/audio/music.ts), written for this game. No files, no licence.
+
+The release zip carries the full licence texts in licenses/ (Fredoka-OFL.txt, Phaser-MIT.txt).

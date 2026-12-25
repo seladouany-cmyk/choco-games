@@ -1,0 +1,9 @@
+FEZ FLING - credits
+
+Made by CHOCO GAMES.
+
+Art: the hero, the rings, the fez and the awning (src/game/hero2.ts), the rooftop wall and the canal water (src/game/tiles2.ts) are by CHOCO GAMES. Every other sprite and background tile is drawn in code (src/game/art.ts). No outside art was used.
+Sound effects and music: made in code with the Web Audio API (src/audio). No recorded sounds were used.
+
+Font: Pixelify Sans by Stefie Justprince, SIL Open Font License 1.1 (licenses/PixelifySans-OFL.txt).
+Engine: Phaser by Phaser Studio Inc, MIT License (licenses/Phaser-MIT.txt).

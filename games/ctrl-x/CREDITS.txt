@@ -1,0 +1,6 @@
+CTRL+X by CHOCO GAMES
+
+Code, levels, pixel art, sound and music: made for this game (all drawn and synthesised in code).
+
+Font: VT323 by Peter Hull, SIL Open Font License 1.1 (licenses/VT323-OFL.txt).
+Engine: Phaser by Phaser Studio, MIT License (licenses/Phaser-MIT.txt).
