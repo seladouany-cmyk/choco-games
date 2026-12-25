@@ -1,5 +1,5 @@
 // Where the hub's star ratings and comments go: Saad's Google Form.
-// Until a link is pasted below, the hub says ratings aren't switched on and sends nothing.
+// Switched on Dec 25 with Saad's form. Empty the link to switch ratings off.
 //
 // To switch them on (once):
 //  1. In Google Forms, open the form (four short-answer questions: Game, Stars, Comment, Name, none required).
@@ -10,6 +10,7 @@
 // The four answers in the link are read in order: Game, Stars, Comment, Name.
 // If the questions are in another order, fill in "entries" instead, for example game: 'entry.123456'.
 window.CHOCO_RATING = {
-  link: '',
-  entries: { game: '', stars: '', comment: '', name: '' }
+  link: 'https://docs.google.com/forms/d/e/1FAIpQLSee06ZAGmJN3lZzZzOYGssXB1_5XkuYO_VvxG6CS5utlZne0A/viewform?usp=pp_url&entry.257977423=saad&entry.311046182=1&entry.1408862165=choco&entry.1537387506=batouza',
+  // checked on the form on Dec 25: Game, Rating (stars 1 to 5), Comment, Name
+  entries: { game: 'entry.257977423', stars: 'entry.311046182', comment: 'entry.1408862165', name: 'entry.1537387506' }
 };
