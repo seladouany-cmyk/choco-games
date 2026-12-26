@@ -2,7 +2,7 @@ SOUK TYCOON - credits
 
 Made by CHOCO GAMES.
 
-Art: every sprite, stall and floor tile is drawn in code (src/game/art.ts). The city postcards and store covers were painted for CHOCO GAMES with Google Gemini.
+Art: the stalls, sellers, customers, animals and goods, the city postcards and the store covers were made for CHOCO GAMES with Google Gemini and cut out and shrunk for the game. The floor, walls, city views and small icons are drawn in code (src/game/art.ts).
 Sound effects and music: made in code with the Web Audio API (src/audio). No recorded sounds were used.
 
 Fonts: Jersey 15 by The Soft Type Project Authors, SIL Open Font License 1.1 (licenses/Jersey15-OFL.txt).

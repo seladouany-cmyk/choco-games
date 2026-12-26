@@ -3,7 +3,7 @@
   {
    "slug": "slash-chain",
    "title": "Slash Chain",
-   "version": "0.7.1",
+   "version": "0.8.1",
    "pitch": "Drag, let go, slash. Chain slimes in mid-air and beat the Slime King.",
    "device": "Phone upright",
    "status": "On itch. Next: CrazyGames",
@@ -12,7 +12,7 @@
   {
    "slug": "fez-fling",
    "title": "Fez Fling",
-   "version": "0.26.0",
+   "version": "0.28.1",
    "pitch": "Hold to grab a ring, swing, let go on gold. Canal run, climb and a daily course.",
    "device": "Phone sideways",
    "status": "Release polish done",
@@ -41,7 +41,7 @@
   {
    "slug": "souk-tycoon",
    "title": "Souk Tycoon",
-   "version": "0.1.33",
+   "version": "0.1.36",
    "pitch": "From one tea glass to the whole souk: an idle tycoon from Meknes to Merzouga.",
    "device": "Phone upright or computer",
    "status": "Release polish done",
